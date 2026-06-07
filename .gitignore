@@ -1,0 +1,9 @@
+cookie.txt
+log.txt
+error_log
+payment/error_log
+payment/nowpayments_ipn.log
+nowpayments_ipn.log
+.DS_Store
+cronbot/users.json
+*.log
