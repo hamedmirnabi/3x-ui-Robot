@@ -7,9 +7,9 @@ fi
 # Function to update the script itself automatically
 function self_update_script() {
     local MASTER_PATH="/root/install.sh"
-    local BIN_LINK="/usr/local/bin/mirza"
-    local URL="https://raw.githubusercontent.com/mahdiMGF2/mirza_pro/main/install.sh"
-    local TEMP_FILE="/tmp/mirza_pro_update.sh"
+    local BIN_LINK="/usr/local/bin/warp"
+    local URL="https://raw.githubusercontent.com/mahdiMGF2/warp_pro/main/install.sh"
+    local TEMP_FILE="/tmp/warp_pro_update.sh"
     echo -e "\e[33mChecking for updates...\033[0m"
     wget -q -O "$TEMP_FILE" "$URL"
     if [ -s "$TEMP_FILE" ]; then
@@ -55,8 +55,8 @@ self_update_script
 # Check SSL certificate status and days remaining
 check_ssl_status() {
     # First get domain from config file
-    if [ -f "/var/www/html/mirzaprobotconfig/config.php" ]; then
-        domain=$(grep '^\$domainhosts' "/var/www/html/mirzaprobotconfig/config.php" | cut -d"'" -f2 | cut -d'/' -f1)
+    if [ -f "/var/www/html/warpprobotconfig/config.php" ]; then
+        domain=$(grep '^\$domainhosts' "/var/www/html/warpprobotconfig/config.php" | cut -d"'" -f2 | cut -d'/' -f1)
         if [ -n "$domain" ] && [ -f "/etc/letsencrypt/live/$domain/cert.pem" ]; then
             expiry_date=$(openssl x509 -enddate -noout -in "/etc/letsencrypt/live/$domain/cert.pem" | cut -d= -f2)
             current_date=$(date +%s)
@@ -76,7 +76,7 @@ check_ssl_status() {
 }
 # Check bot installation status
 check_bot_status() {
-    if [ -f "/var/www/html/mirzaprobotconfig/config.php" ]; then
+    if [ -f "/var/www/html/warpprobotconfig/config.php" ]; then
         echo -e "\033[32m✅ Bot is installed\033[0m"
         check_ssl_status
     else
@@ -102,9 +102,9 @@ function show_logo() {
     echo -e "\033[1;36m+-------------------+---------------------------------------------------+\033[0m"
     echo -e "\033[1;36m| Version           |\033[0m \033[33m0.4 (Pro)\033[0m"
     echo -e "\033[1;36m+-------------------+---------------------------------------------------+\033[0m"
-    echo -e "\033[1;36m| Telegram Channel  |\033[0m \033[34mhttps://t.me/mirzapanel\033[0m"
+    echo -e "\033[1;36m| Telegram Channel  |\033[0m \033[34mhttps://t.me/warppanel\033[0m"
     echo -e "\033[1;36m+-------------------+---------------------------------------------------+\033[0m"
-    echo -e "\033[1;36m| Telegram Group    |\033[0m \033[34mhttps://t.me/mirzapanelgroup\033[0m"
+    echo -e "\033[1;36m| Telegram Group    |\033[0m \033[34mhttps://t.me/warppanelgroup\033[0m"
     echo -e "\033[1;36m+-------------------+---------------------------------------------------+\033[0m"
     echo ""
     echo -e "\033[1;36mInstallation Status:\033[0m"
@@ -114,9 +114,9 @@ function show_logo() {
 # Display Menu
 function show_menu() {
     show_logo
-    echo -e "\033[1;36m1)\033[0m Install Mirza Bot"
-    echo -e "\033[1;36m2)\033[0m Update Mirza Bot"
-    echo -e "\033[1;36m3)\033[0m Remove Mirza Bot"
+    echo -e "\033[1;36m1)\033[0m Install Warp Bot"
+    echo -e "\033[1;36m2)\033[0m Update Warp Bot"
+    echo -e "\033[1;36m3)\033[0m Remove Warp Bot"
     # echo -e "\033[1;36m4)\033[0m Export Database"
     # echo -e "\033[1;36m5)\033[0m Import Database"
     # echo -e "\033[1;36m6)\033[0m Configure Automated Backup"
@@ -227,9 +227,9 @@ EOF
     echo -e "\e[91mAll mirrors failed. Restored original sources.list\033[0m"
     return 1
 }
-# Install Function for Mirza Pro
+# Install Function for Warp Pro
 function install_bot() {
-    echo -e "\e[32mInstalling Mirza Pro script ... \033[0m\n"
+    echo -e "\e[32mInstalling Warp Pro script ... \033[0m\n"
     # Check if Marzban is installed and redirect to appropriate function
     if check_marzban_installed; then
         echo -e "\033[41m[IMPORTANT WARNING]\033[0m \033[1;33mMarzban detected. Proceeding with Marzban-compatible installation.\033[0m"
@@ -315,9 +315,9 @@ function install_bot() {
     echo -e "\n\e[92mPackages Installed, Continuing ...\033[0m\n"
     # phpMyAdmin Configuration
     echo 'phpmyadmin phpmyadmin/dbconfig-install boolean true' | sudo debconf-set-selections
-    echo 'phpmyadmin phpmyadmin/app-password-confirm password mirzahipass' | sudo debconf-set-selections
-    echo 'phpmyadmin phpmyadmin/mysql/admin-pass password mirzahipass' | sudo debconf-set-selections
-    echo 'phpmyadmin phpmyadmin/mysql/app-pass password mirzahipass' | sudo debconf-set-selections
+    echo 'phpmyadmin phpmyadmin/app-password-confirm password warphipass' | sudo debconf-set-selections
+    echo 'phpmyadmin phpmyadmin/mysql/admin-pass password warphipass' | sudo debconf-set-selections
+    echo 'phpmyadmin phpmyadmin/mysql/app-pass password warphipass' | sudo debconf-set-selections
     echo 'phpmyadmin phpmyadmin/reconfigure-webserver multiselect apache2' | sudo debconf-set-selections
     sudo apt-get install phpmyadmin -y || {
         echo -e "\e[91mError: Failed to install phpMyAdmin.\033[0m"
@@ -402,8 +402,8 @@ function install_bot() {
         exit 1
     }
     # Check and remove existing directory before cloning Git repository
-    # CHANGED: Folder name to mirzaprobotconfig
-    BOT_DIR="/var/www/html/mirzaprobotconfig"
+    # CHANGED: Folder name to warpprobotconfig
+    BOT_DIR="/var/www/html/warpprobotconfig"
     if [ -d "$BOT_DIR" ]; then
         echo -e "\e[93mDirectory $BOT_DIR already exists. Removing...\033[0m"
         sudo rm -rf "$BOT_DIR" || {
@@ -418,17 +418,17 @@ function install_bot() {
         exit 1
     fi
     # CHANGED: Always download from main branch (No releases for Pro)
-    ZIP_URL="https://github.com/mahdiMGF2/mirza_pro/archive/refs/heads/main.zip"
-    echo -e "\033[33mDownloading Mirza Pro from Main Branch...\033[0m"
+    ZIP_URL="https://github.com/mahdiMGF2/warp_pro/archive/refs/heads/main.zip"
+    echo -e "\033[33mDownloading Warp Pro from Main Branch...\033[0m"
     # Download and extract the repository
-    TEMP_DIR="/tmp/mirzaprobot"
+    TEMP_DIR="/tmp/warpprobot"
     mkdir -p "$TEMP_DIR"
     wget -O "$TEMP_DIR/bot.zip" "$ZIP_URL" || {
         echo -e "\e[91mError: Failed to download the specified version.\033[0m"
         exit 1
     }
     unzip "$TEMP_DIR/bot.zip" -d "$TEMP_DIR"
-    # Find the extracted directory dynamically (usually mirza_pro-main)
+    # Find the extracted directory dynamically (usually warp_pro-main)
     EXTRACTED_DIR=$(find "$TEMP_DIR" -mindepth 1 -maxdepth 1 -type d)
     mv "$EXTRACTED_DIR"/* "$BOT_DIR" || {
         echo -e "\e[91mError: Failed to move extracted files.\033[0m"
@@ -437,30 +437,30 @@ function install_bot() {
     rm -rf "$TEMP_DIR"
     sudo chown -R www-data:www-data "$BOT_DIR"
     sudo chmod -R 755 "$BOT_DIR"
-    echo -e "\n\033[33mMirza Pro config and script have been installed successfully.\033[0m"
+    echo -e "\n\033[33mWarp Pro config and script have been installed successfully.\033[0m"
     wait
-    if [ ! -d "/root/confmirza" ]; then
-        sudo mkdir /root/confmirza || {
-            echo -e "\e[91mError: Failed to create /root/confmirza directory.\033[0m"
+    if [ ! -d "/root/confwarp" ]; then
+        sudo mkdir /root/confwarp || {
+            echo -e "\e[91mError: Failed to create /root/confwarp directory.\033[0m"
             exit 1
         }
         sleep 1
-        touch /root/confmirza/dbrootmirza.txt || {
-            echo -e "\e[91mError: Failed to create dbrootmirza.txt.\033[0m"
+        touch /root/confwarp/dbrootwarp.txt || {
+            echo -e "\e[91mError: Failed to create dbrootwarp.txt.\033[0m"
             exit 1
         }
-        sudo chmod -R 777 /root/confmirza/dbrootmirza.txt || {
-            echo -e "\e[91mError: Failed to set permissions for dbrootmirza.txt.\033[0m"
+        sudo chmod -R 777 /root/confwarp/dbrootwarp.txt || {
+            echo -e "\e[91mError: Failed to set permissions for dbrootwarp.txt.\033[0m"
             exit 1
         }
         sleep 1
         randomdbpasstxt=$(openssl rand -base64 10 | tr -dc 'a-zA-Z0-9' | cut -c1-8)
-        echo "\$user = 'root';" >> /root/confmirza/dbrootmirza.txt
-        echo "\$pass = '${randomdbpasstxt}';" >> /root/confmirza/dbrootmirza.txt
-        echo "\$path = '${RANDOM_NUMBER}';" >> /root/confmirza/dbrootmirza.txt
+        echo "\$user = 'root';" >> /root/confwarp/dbrootwarp.txt
+        echo "\$pass = '${randomdbpasstxt}';" >> /root/confwarp/dbrootwarp.txt
+        echo "\$path = '${RANDOM_NUMBER}';" >> /root/confwarp/dbrootwarp.txt
         sleep 1
-        passs=$(cat /root/confmirza/dbrootmirza.txt | grep '$pass' | cut -d"'" -f2)
-        userrr=$(cat /root/confmirza/dbrootmirza.txt | grep '$user' | cut -d"'" -f2)
+        passs=$(cat /root/confwarp/dbrootwarp.txt | grep '$pass' | cut -d"'" -f2)
+        userrr=$(cat /root/confwarp/dbrootwarp.txt | grep '$user' | cut -d"'" -f2)
         sudo mysql -u $userrr -p$passs -e "alter user '$userrr'@'localhost' identified with mysql_native_password by '$passs';FLUSH PRIVILEGES;" || {
             echo -e "\e[91mError: Failed to alter MySQL user. Attempting recovery...\033[0m"
             # Enable skip-grant-tables at the end of the file
@@ -495,7 +495,7 @@ EOF
         read -p "Enter the domain: " domainname
     done
     DOMAIN_NAME="$domainname"
-    PATHS=$(cat /root/confmirza/dbrootmirza.txt | grep '$path' | cut -d"'" -f2)
+    PATHS=$(cat /root/confwarp/dbrootwarp.txt | grep '$path' | cut -d"'" -f2)
     sudo ufw allow 80 || {
         echo -e "\e[91mError: Failed to allow port 80 in UFW.\033[0m"
         exit 1
@@ -646,7 +646,7 @@ EOF
             echo -e "\e[91mError: Bot username cannot be empty. Please enter a valid username.\033[0m"
         fi
     done
-    ROOT_PASSWORD=$(cat /root/confmirza/dbrootmirza.txt | grep '$pass' | cut -d"'" -f2)
+    ROOT_PASSWORD=$(cat /root/confwarp/dbrootwarp.txt | grep '$pass' | cut -d"'" -f2)
     ROOT_USER="root"
     echo "SELECT 1" | mysql -u$ROOT_USER -p$ROOT_PASSWORD 2>/dev/null || {
         echo -e "\e[91mError: MySQL connection failed.\033[0m"
@@ -656,12 +656,12 @@ EOF
         wait
         randomdbpass=$(openssl rand -base64 10 | tr -dc 'a-zA-Z0-9' | cut -c1-8)
         randomdbdb=$(openssl rand -base64 10 | tr -dc 'a-zA-Z' | cut -c1-8)
-        # CHANGED: Updated DB name to mirzaprobot to avoid conflict
-        if [[ $(mysql -u root -p$ROOT_PASSWORD -e "SHOW DATABASES LIKE 'mirzaprobot'") ]]; then
+        # CHANGED: Updated DB name to warpprobot to avoid conflict
+        if [[ $(mysql -u root -p$ROOT_PASSWORD -e "SHOW DATABASES LIKE 'warpprobot'") ]]; then
             clear
             echo -e "\n\e[91mYou have already created the database\033[0m\n"
         else
-            dbname=mirzaprobot
+            dbname=warpprobot
             clear
             echo -e "\n\e[32mPlease enter the database username!\033[0m"
             printf "[+] Default user name is \e[91m${randomdbdb}\e[0m ( let it blank to use this user name ): "
@@ -689,8 +689,8 @@ EOF
             ASAS="$"
             wait
             sleep 1
-            # CHANGED: Path to mirzaprobotconfig
-            file_path="/var/www/html/mirzaprobotconfig/config.php"
+            # CHANGED: Path to warpprobotconfig
+            file_path="/var/www/html/warpprobotconfig/config.php"
             if [ -f "$file_path" ]; then
               rm "$file_path" || {
                 echo -e "\e[91mError: Failed to delete old config.php.\033[0m"
@@ -703,7 +703,7 @@ EOF
             sleep 1
             secrettoken=$(openssl rand -base64 10 | tr -dc 'a-zA-Z0-9' | cut -c1-8)
             # CHANGED: Generate config.php with new Pro structure
-            cat <<EOF > /var/www/html/mirzaprobotconfig/config.php
+            cat <<EOF > /var/www/html/warpprobotconfig/config.php
 <?php
 // This variable added for high load panels which their response time is long and bot can't communicate with online panel!
 // null for default settings
@@ -732,7 +732,7 @@ EOF
                 echo -e "\e[91mError: Failed to set webhook for bot.\033[0m"
                 exit 1
             }
-            MESSAGE="✅ The Mirza Pro bot is installed! for start the bot send /start command."
+            MESSAGE="✅ The Warp Pro bot is installed! for start the bot send /start command."
             curl -s -X POST "https://api.telegram.org/bot${YOUR_BOT_TOKEN}/sendMessage" -d chat_id="${YOUR_CHAT_ID}" -d text="$MESSAGE" || {
                 echo -e "\e[91mError: Failed to send message to Telegram.\033[0m"
                 exit 1
@@ -755,7 +755,7 @@ EOF
             echo -e "\e[33mDatabase username: \e[36m${dbuser}\033[0m"
             echo -e "\e[33mDatabase password: \e[36m${dbpass}\033[0m"
             echo " "
-            echo -e "Mirza Pro Bot"
+            echo -e "Warp Pro Bot"
         fi
     elif [ "$ROOT_PASSWORD" = "" ] || [ "$ROOT_USER" = "" ]; then
         echo -e "\n\e[36mThe password is empty.\033[0m\n"
@@ -764,14 +764,14 @@ EOF
     fi
     # Add executable permission and link (This is handled by self_update_script as well, but kept for completeness)
     chmod +x /root/install.sh
-    ln -sf /root/install.sh /usr/local/bin/mirza
+    ln -sf /root/install.sh /usr/local/bin/warp
     # Trigger self-update to ensure next run uses latest
     self_update_script
 }
 # function install_bot_with_marzban() {
 #     # Display warning and confirmation
-#     echo -e "\033[41m[IMPORTANT WARNING]\033[0m \033[1;33mMarzban panel is detected on your server. Please make sure to backup the Marzban database before installing Mirza Bot.\033[0m"
-#     read -p "Are you sure you want to install Mirza Bot alongside Marzban? (y/n): " confirm
+#     echo -e "\033[41m[IMPORTANT WARNING]\033[0m \033[1;33mMarzban panel is detected on your server. Please make sure to backup the Marzban database before installing Warp Bot.\033[0m"
+#     read -p "Are you sure you want to install Warp Bot alongside Marzban? (y/n): " confirm
 #     if [[ "$confirm" != "y" && "$confirm" != "Y" ]]; then
 #         echo -e "\e[91mInstallation aborted by user.\033[0m"
 #         exit 0
@@ -780,7 +780,7 @@ EOF
 #     echo -e "\e[32mChecking Marzban database type...\033[0m"
 #     DB_TYPE=$(detect_database_type)
 #     if [ "$DB_TYPE" != "mysql" ]; then
-#         echo -e "\e[91mError: Your database is $DB_TYPE. To install Mirza Bot, you must use MySQL.\033[0m"
+#         echo -e "\e[91mError: Your database is $DB_TYPE. To install Warp Bot, you must use MySQL.\033[0m"
 #         echo -e "\e[93mPlease configure Marzban to use MySQL and try again.\033[0m"
 #         exit 1
 #     fi
@@ -962,7 +962,7 @@ EOF
 #     fi
 #     # Ask for database username and password like Marzban
 #     clear
-#     echo -e "\e[33mConfiguring Mirza Bot database credentials...\033[0m"
+#     echo -e "\e[33mConfiguring Warp Bot database credentials...\033[0m"
 #     default_dbuser=$(openssl rand -base64 12 | tr -dc 'a-zA-Z' | head -c8)
 #     printf "\e[33m[+] \e[36mDatabase username (default: $default_dbuser): \033[0m"
 #     read dbuser
@@ -976,7 +976,7 @@ EOF
 #     if [ -z "$dbpass" ]; then
 #         dbpass="$default_dbpass"
 #     fi
-#     dbname="mirzabot"
+#     dbname="warpbot"
 #     # Create database and user inside Docker container
 #     docker exec "$MYSQL_CONTAINER" bash -c "mysql -u '$ROOT_USER' -p'$MYSQL_ROOT_PASSWORD' -e \"CREATE DATABASE IF NOT EXISTS $dbname; CREATE USER IF NOT EXISTS '$dbuser'@'%' IDENTIFIED BY '$dbpass'; GRANT ALL PRIVILEGES ON $dbname.* TO '$dbuser'@'%'; FLUSH PRIVILEGES;\"" || {
 #         echo -e "\e[91mError: Failed to create database or user in Marzban MySQL container.\033[0m"
@@ -984,7 +984,7 @@ EOF
 #     }
 #     echo -e "\e[92mDatabase '$dbname' created successfully.\033[0m"
 #     # Bot directory setup
-#     BOT_DIR="/var/www/html/mirzabotconfig"
+#     BOT_DIR="/var/www/html/warpbotconfig"
 #     if [ -d "$BOT_DIR" ]; then
 #         echo -e "\e[93mDirectory $BOT_DIR already exists. Removing...\033[0m"
 #         sudo rm -rf "$BOT_DIR" || {
@@ -997,13 +997,13 @@ EOF
 #         exit 1
 #     }
 #     # Download bot files
-#     ZIP_URL=$(curl -s https://api.github.com/repos/mahdiMGF2/botmirzapanel/releases/latest | grep "zipball_url" | cut -d '"' -f 4)
+#     ZIP_URL=$(curl -s https://api.github.com/repos/mahdiMGF2/botwarppanel/releases/latest | grep "zipball_url" | cut -d '"' -f 4)
 #     if [[ "$1" == "-v" && "$2" == "beta" ]] || [[ "$1" == "-beta" ]] || [[ "$1" == "-" && "$2" == "beta" ]]; then
-#         ZIP_URL="https://github.com/mahdiMGF2/botmirzapanel/archive/refs/heads/main.zip"
+#         ZIP_URL="https://github.com/mahdiMGF2/botwarppanel/archive/refs/heads/main.zip"
 #     elif [[ "$1" == "-v" && -n "$2" ]]; then
-#         ZIP_URL="https://github.com/mahdiMGF2/botmirzapanel/archive/refs/tags/$2.zip"
+#         ZIP_URL="https://github.com/mahdiMGF2/botwarppanel/archive/refs/tags/$2.zip"
 #     fi
-#     TEMP_DIR="/tmp/mirzabot"
+#     TEMP_DIR="/tmp/warpbot"
 #     mkdir -p "$TEMP_DIR"
 #     wget -O "$TEMP_DIR/bot.zip" "$ZIP_URL" || {
 #         echo -e "\e[91mError: Failed to download bot files.\033[0m"
@@ -1190,7 +1190,7 @@ EOF
 # \$usernamedb = '$dbuser';
 # \$passworddb = '$dbpass';
 # \$dbname = '$dbname';
-# \$domainhosts = '$YOUR_DOMAIN/mirzabotconfig';
+# \$domainhosts = '$YOUR_DOMAIN/warpbotconfig';
 # \$adminnumber = '$YOUR_CHAT_ID';
 # \$usernamebot = '$YOUR_BOTNAME';
 # \$secrettoken = '$secrettoken';
@@ -1213,7 +1213,7 @@ EOF
 # ?>
 # EOF
 #     # Set webhook with port 88
-#     curl -F "url=https://${YOUR_DOMAIN}/mirzabotconfig/index.php" \
+#     curl -F "url=https://${YOUR_DOMAIN}/warpbotconfig/index.php" \
 #          -F "secret_token=${secrettoken}" \
 #          "https://api.telegram.org/bot${YOUR_BOT_TOKEN}/setWebhook" || {
 #         echo -e "\e[91mError: Failed to set webhook.\033[0m"
@@ -1226,7 +1226,7 @@ EOF
 #         return 1
 #     }
 #     # Execute table creation script
-#     TABLE_SETUP_URL="https://${YOUR_DOMAIN}/mirzabotconfig/table.php"
+#     TABLE_SETUP_URL="https://${YOUR_DOMAIN}/warpbotconfig/table.php"
 #     echo -e "\033[33mSetting up database tables...\033[0m"
 #     curl $TABLE_SETUP_URL || {
 #         echo -e "\033[31mError: Failed to execute table creation script at $TABLE_SETUP_URL.\033[0m"
@@ -1241,11 +1241,11 @@ EOF
 #     echo -e "\033[33mDatabase password: \033[36m$DB_PASSWORD\033[0m"
 #     # Add executable permission and link
 #     chmod +x /root/install.sh
-#     ln -vs /root/install.sh /usr/local/bin/mirza
+#     ln -vs /root/install.sh /usr/local/bin/warp
 # }
-# Update Function for Mirza Pro
+# Update Function for Warp Pro
 function update_bot() {
-    echo "Updating Mirza Pro Bot..."
+    echo "Updating Warp Pro Bot..."
     # Update server packages
     if ! sudo apt update && sudo apt upgrade -y; then
         echo -e "\e[91mError updating the server. Exiting...\033[0m"
@@ -1253,15 +1253,15 @@ function update_bot() {
     fi
     echo -e "\e[92mServer packages updated successfully...\033[0m\n"
     # Check if bot is already installed (Pro Directory)
-    BOT_DIR="/var/www/html/mirzaprobotconfig"
+    BOT_DIR="/var/www/html/warpprobotconfig"
     if [ ! -d "$BOT_DIR" ]; then
-        echo -e "\e[91mError: Mirza Pro Bot is not installed. Please install it first.\033[0m"
+        echo -e "\e[91mError: Warp Pro Bot is not installed. Please install it first.\033[0m"
         exit 1
     fi
     # Fetch latest version from GitHub (Always Main Branch for Pro)
-    ZIP_URL="https://github.com/mahdiMGF2/mirza_pro/archive/refs/heads/main.zip"
+    ZIP_URL="https://github.com/mahdiMGF2/warp_pro/archive/refs/heads/main.zip"
     # Create temporary directory
-    TEMP_DIR="/tmp/mirzaprobot_update"
+    TEMP_DIR="/tmp/warpprobot_update"
     mkdir -p "$TEMP_DIR"
     # Download and extract
     echo -e "\e[33mDownloading latest version...\033[0m"
@@ -1270,11 +1270,11 @@ function update_bot() {
         exit 1
     }
     unzip -q "$TEMP_DIR/bot.zip" -d "$TEMP_DIR"
-    # Find extracted directory (usually mirza_pro-main)
+    # Find extracted directory (usually warp_pro-main)
     EXTRACTED_DIR=$(find "$TEMP_DIR" -mindepth 1 -maxdepth 1 -type d)
     # Backup config file
     CONFIG_PATH="$BOT_DIR/config.php"
-    TEMP_CONFIG="/root/mirzapro_config_backup.php"
+    TEMP_CONFIG="/root/warppro_config_backup.php"
     if [ -f "$CONFIG_PATH" ]; then
         cp "$CONFIG_PATH" "$TEMP_CONFIG" || {
             echo -e "\e[91mConfig file backup failed!\033[0m"
@@ -1403,31 +1403,31 @@ EOF
     fi
     # Cleanup
     rm -rf "$TEMP_DIR"
-    echo -e "\n\e[92mMirza Bot updated to latest version successfully!\033[0m"
-    # Ensure /root/install.sh is executable and linked to mirza
+    echo -e "\n\e[92mWarp Bot updated to latest version successfully!\033[0m"
+    # Ensure /root/install.sh is executable and linked to warp
     if [ -f "/root/install.sh" ]; then
         sudo chmod +x /root/install.sh
-        sudo ln -sf /root/install.sh /usr/local/bin/mirza
-        echo -e "\e[92mEnsured /root/install.sh is executable and 'mirza' command is linked.\033[0m"
+        sudo ln -sf /root/install.sh /usr/local/bin/warp
+        echo -e "\e[92mEnsured /root/install.sh is executable and 'warp' command is linked.\033[0m"
     else
         echo -e "\e[91mError: /root/install.sh not found after update attempt.\033[0m"
     fi
 }
-# Delete Function for Mirza Pro
+# Delete Function for Warp Pro
 function remove_bot() {
-    echo -e "\e[33mStarting Mirza Pro Bot removal process...\033[0m"
+    echo -e "\e[33mStarting Warp Pro Bot removal process...\033[0m"
     LOG_FILE="/var/log/remove_bot.log"
     echo "Log file: $LOG_FILE" > "$LOG_FILE"
-    # Check if Mirza Pro Bot is installed
-    BOT_DIR="/var/www/html/mirzaprobotconfig"
+    # Check if Warp Pro Bot is installed
+    BOT_DIR="/var/www/html/warpprobotconfig"
     if [ ! -d "$BOT_DIR" ]; then
-        echo -e "\e[31m[ERROR]\033[0m Mirza Pro Bot is not installed (/var/www/html/mirzaprobotconfig not found)." | tee -a "$LOG_FILE"
+        echo -e "\e[31m[ERROR]\033[0m Warp Pro Bot is not installed (/var/www/html/warpprobotconfig not found)." | tee -a "$LOG_FILE"
         echo -e "\e[33mNothing to remove. Exiting...\033[0m" | tee -a "$LOG_FILE"
         sleep 2
         exit 1
     fi
     # User Confirmation
-    read -p "Are you sure you want to remove Mirza Pro Bot and its dependencies? (y/n): " choice
+    read -p "Are you sure you want to remove Warp Pro Bot and its dependencies? (y/n): " choice
     if [[ "$choice" != "y" ]]; then
         echo "Aborting..." | tee -a "$LOG_FILE"
         exit 0
@@ -1439,9 +1439,9 @@ function remove_bot() {
         return 0
     fi
     # Proceed with normal removal if Marzban is not installed
-    echo "Removing Mirza Pro Bot..." | tee -a "$LOG_FILE"
+    echo "Removing Warp Pro Bot..." | tee -a "$LOG_FILE"
     # Delete Configuration File securely before removing directory
-    CONFIG_PATH="/var/www/html/mirzaprobotconfig/config.php"
+    CONFIG_PATH="/var/www/html/warpprobotconfig/config.php"
     if [ -f "$CONFIG_PATH" ]; then
         sudo shred -u -n 5 "$CONFIG_PATH" && echo -e "\e[92mConfig file securely removed: $CONFIG_PATH\033[0m" | tee -a "$LOG_FILE" || {
             echo -e "\e[91mFailed to securely remove config file: $CONFIG_PATH\033[0m" | tee -a "$LOG_FILE"
@@ -1507,16 +1507,16 @@ function remove_bot() {
     echo -e "\e[33mResetting firewall rules (except SSL)...\033[0m" | tee -a "$LOG_FILE"
     sudo ufw delete allow 'Apache'
     sudo ufw reload
-    echo -e "\e[92mMirza Pro Bot, MySQL, and their dependencies have been completely removed.\033[0m" | tee -a "$LOG_FILE"
+    echo -e "\e[92mWarp Pro Bot, MySQL, and their dependencies have been completely removed.\033[0m" | tee -a "$LOG_FILE"
 }
 # function remove_bot_with_marzban() {
-#     echo -e "\e[33mRemoving Mirza Bot alongside Marzban...\033[0m" | tee -a "$LOG_FILE"
+#     echo -e "\e[33mRemoving Warp Bot alongside Marzban...\033[0m" | tee -a "$LOG_FILE"
 #     # Define Bot Directory
-#     BOT_DIR="/var/www/html/mirzabotconfig"
+#     BOT_DIR="/var/www/html/warpbotconfig"
 #     # Check if Bot Directory exists before proceeding
 #     if [ ! -d "$BOT_DIR" ]; then
 #         echo -e "\e[93mWarning: Bot directory $BOT_DIR not found. Assuming it was already removed.\033[0m" | tee -a "$LOG_FILE"
-#         DB_NAME="mirzabot"  # Fallback to default database name
+#         DB_NAME="warpbot"  # Fallback to default database name
 #         DB_USER=""
 #     else
 #         # Get database credentials from config.php BEFORE removing the directory
@@ -1526,14 +1526,14 @@ function remove_bot() {
 #             DB_NAME=$(grep '^\$dbname' "$CONFIG_PATH" | awk -F"'" '{print $2}')
 #             if [ -z "$DB_USER" ] || [ -z "$DB_NAME" ]; then
 #                 echo -e "\e[91mError: Could not extract database credentials from $CONFIG_PATH. Using defaults.\033[0m" | tee -a "$LOG_FILE"
-#                 DB_NAME="mirzabot"  # Fallback to default
+#                 DB_NAME="warpbot"  # Fallback to default
 #                 DB_USER=""
 #             else
 #                 echo -e "\e[92mFound database credentials: User=$DB_USER, Database=$DB_NAME\033[0m" | tee -a "$LOG_FILE"
 #             fi
 #         else
-#             echo -e "\e[93mWarning: config.php not found at $CONFIG_PATH. Assuming default database name 'mirzabot'.\033[0m" | tee -a "$LOG_FILE"
-#             DB_NAME="mirzabot"
+#             echo -e "\e[93mWarning: config.php not found at $CONFIG_PATH. Assuming default database name 'warpbot'.\033[0m" | tee -a "$LOG_FILE"
+#             DB_NAME="warpbot"
 #             DB_USER=""
 #         fi
 #         # Now remove the Bot Directory
@@ -1577,9 +1577,9 @@ function remove_bot() {
 #     else
 #         echo -e "\e[93mWarning: No database user specified. Checking for non-default users...\033[0m" | tee -a "$LOG_FILE"
 #         # Check for non-default users
-#         MIRZA_USERS=$(docker exec "$MYSQL_CONTAINER" bash -c "mysql -u '$ROOT_USER' -p'$MYSQL_ROOT_PASSWORD' -e \"SELECT User FROM mysql.user WHERE User NOT IN ('root', 'mysql.infoschema', 'mysql.session', 'mysql.sys', 'marzban');\"" | grep -v "User" | awk '{print $1}')
-#         if [ -n "$MIRZA_USERS" ]; then
-#             for user in $MIRZA_USERS; do
+#         WARP_USERS=$(docker exec "$MYSQL_CONTAINER" bash -c "mysql -u '$ROOT_USER' -p'$MYSQL_ROOT_PASSWORD' -e \"SELECT User FROM mysql.user WHERE User NOT IN ('root', 'mysql.infoschema', 'mysql.session', 'mysql.sys', 'marzban');\"" | grep -v "User" | awk '{print $1}')
+#         if [ -n "$WARP_USERS" ]; then
+#             for user in $WARP_USERS; do
 #                 echo -e "\e[33mRemoving detected non-default user: $user...\033[0m" | tee -a "$LOG_FILE"
 #                 docker exec "$MYSQL_CONTAINER" bash -c "mysql -u '$ROOT_USER' -p'$MYSQL_ROOT_PASSWORD' -e \"DROP USER IF EXISTS '$user'@'%'; FLUSH PRIVILEGES;\"" && {
 #                     echo -e "\e[92mUser $user removed successfully.\033[0m" | tee -a "$LOG_FILE"
@@ -1611,11 +1611,11 @@ function remove_bot() {
 #         echo -e "\e[91mFailed to remove Apache rule from UFW.\033[0m" | tee -a "$LOG_FILE"
 #     }
 #     sudo ufw reload
-#     echo -e "\e[92mMirza Bot has been removed alongside Marzban. SSL certificates remain intact.\033[0m" | tee -a "$LOG_FILE"
+#     echo -e "\e[92mWarp Bot has been removed alongside Marzban. SSL certificates remain intact.\033[0m" | tee -a "$LOG_FILE"
 # }
 #Extract database credentials from config.php
 # function extract_db_credentials() {
-#     CONFIG_PATH="/var/www/html/mirzabotconfig/config.php"
+#     CONFIG_PATH="/var/www/html/warpbotconfig/config.php"
 #     if [ -f "$CONFIG_PATH" ]; then
 #         DB_USER=$(grep '^\$usernamedb' "$CONFIG_PATH" | awk -F"'" '{print $2}')
 #         DB_PASS=$(grep '^\$passworddb' "$CONFIG_PATH" | awk -F"'" '{print $2}')
@@ -1704,10 +1704,10 @@ function remove_bot() {
 # Function for automated backup
 # function auto_backup() {
 #     echo -e "\033[36mConfigure Automated Backup\033[0m"
-#     # Check if Mirza Bot is installed
-#     BOT_DIR="/var/www/html/mirzabotconfig"
+#     # Check if Warp Bot is installed
+#     BOT_DIR="/var/www/html/warpbotconfig"
 #     if [ ! -d "$BOT_DIR" ]; then
-#         echo -e "\033[31m[ERROR]\033[0m Mirza Bot is not installed ($BOT_DIR not found)."
+#         echo -e "\033[31m[ERROR]\033[0m Warp Bot is not installed ($BOT_DIR not found)."
 #         echo -e "\033[33mExiting...\033[0m"
 #         sleep 2
 #         return 1
@@ -1719,7 +1719,7 @@ function remove_bot() {
 #     # Determine backup script based on Marzban presence
 #     if check_marzban_installed; then
 #         echo -e "\033[41m[NOTICE]\033[0m \033[33mMarzban detected. Using Marzban-compatible backup.\033[0m"
-#         BACKUP_SCRIPT="/root/backup_mirza_marzban.sh"
+#         BACKUP_SCRIPT="/root/backup_warp_marzban.sh"
 #         MYSQL_CONTAINER=$(docker ps -q --filter "name=mysql" --no-trunc)
 #         if [ -z "$MYSQL_CONTAINER" ]; then
 #             echo -e "\033[31m[ERROR]\033[0m No running MySQL container found for Marzban."
@@ -1739,7 +1739,7 @@ function remove_bot() {
 # EOF
 #     else
 #         echo -e "\033[33mUsing standard backup.\033[0m"
-#         BACKUP_SCRIPT="/root/mirza_backup.sh"
+#         BACKUP_SCRIPT="/root/warp_backup.sh"
 #         # Verify database existence
 #         if ! mysql -u "$DB_USER" -p"$DB_PASS" -e "USE $DB_NAME;" 2>/dev/null; then
 #             echo -e "\033[31m[ERROR]\033[0m Database $DB_NAME does not exist or credentials are incorrect."
@@ -1849,14 +1849,14 @@ function remove_bot() {
 #         echo -e "\033[31m[ERROR] Failed to restart Apache!\033[0m"
 #         return 1
 #     fi
-#     CONFIG_FILE="/var/www/html/mirzabotconfig/config.php"
+#     CONFIG_FILE="/var/www/html/warpbotconfig/config.php"
 #     if [ -f "$CONFIG_FILE" ]; then
 #         sudo cp "$CONFIG_FILE" "$CONFIG_FILE.$(date +%s).bak"
-#         sudo sed -i "s/\$domainhosts = '.*\/mirzabotconfig';/\$domainhosts = '${new_domain}\/mirzabotconfig';/" "$CONFIG_FILE"
+#         sudo sed -i "s/\$domainhosts = '.*\/warpbotconfig';/\$domainhosts = '${new_domain}\/warpbotconfig';/" "$CONFIG_FILE"
 #         NEW_SECRET=$(openssl rand -base64 12 | tr -dc 'a-zA-Z0-9')
 #         sudo sed -i "s/\$secrettoken = '.*';/\$secrettoken = '${NEW_SECRET%%}';/" "$CONFIG_FILE"
 #         BOT_TOKEN=$(awk -F"'" '/\$APIKEY/{print $2}' "$CONFIG_FILE")
-#         curl -s -o /dev/null -F "url=https://${new_domain}/mirzabotconfig/index.php" \
+#         curl -s -o /dev/null -F "url=https://${new_domain}/warpbotconfig/index.php" \
 #              -F "secret_token=${NEW_SECRET}" \
 #              "https://api.telegram.org/bot${BOT_TOKEN}/setWebhook" || {
 #             echo -e "\033[33m[WARNING] Webhook update failed\033[0m"
@@ -1882,7 +1882,7 @@ function remove_bot() {
 #     clear
 #     echo -e "\033[33mStarting Additional Bot Installation...\033[0m"
 #     # Check for root credentials file
-#     ROOT_CREDENTIALS_FILE="/root/confmirza/dbrootmirza.txt"
+#     ROOT_CREDENTIALS_FILE="/root/confwarp/dbrootwarp.txt"
 #     if [[ ! -f "$ROOT_CREDENTIALS_FILE" ]]; then
 #         echo -e "\033[31mError: Root credentials file not found at $ROOT_CREDENTIALS_FILE.\033[0m"
 #         echo -ne "\033[36mPlease enter the root MySQL password: \033[0m"
@@ -1955,7 +1955,7 @@ function remove_bot() {
 #     # Clone a Fresh Copy of the Bot's Source Code
 #     BOT_DIR="/var/www/html/$BOT_NAME"
 #     echo -e "\033[33mCloning bot's source code...\033[0m"
-#     git clone https://github.com/mahdiMGF2/botmirzapanel.git "$BOT_DIR" || {
+#     git clone https://github.com/mahdiMGF2/botwarppanel.git "$BOT_DIR" || {
 #         echo -e "\033[31mError: Failed to clone the repository.\033[0m"
 #         return 1
 #     }
@@ -1980,7 +1980,7 @@ function remove_bot() {
 #         fi
 #     done
 #     # Configure Database
-#     DB_NAME="mirzabot_$BOT_NAME"
+#     DB_NAME="warpbot_$BOT_NAME"
 #     DB_USERNAME="$DB_NAME"
 #     DEFAULT_PASSWORD=$(openssl rand -base64 10 | tr -dc 'a-zA-Z0-9' | cut -c1-8)
 #     echo -ne "\033[36mEnter the database password (default: $DEFAULT_PASSWORD): \033[0m"
@@ -2064,8 +2064,8 @@ function remove_bot() {
 # function update_additional_bot() {
 #     clear
 #     echo -e "\033[36mAvailable Bots:\033[0m"
-#     # List directories in /var/www/html excluding mirzabotconfig
-#     BOT_DIRS=$(ls -d /var/www/html/*/ 2>/dev/null | grep -v "/var/www/html/mirzabotconfig" | xargs -n 1 basename)
+#     # List directories in /var/www/html excluding warpbotconfig
+#     BOT_DIRS=$(ls -d /var/www/html/*/ 2>/dev/null | grep -v "/var/www/html/warpbotconfig" | xargs -n 1 basename)
 #     if [ -z "$BOT_DIRS" ]; then
 #         echo -e "\033[31mNo additional bots found in /var/www/html.\033[0m"
 #         return 1
@@ -2099,7 +2099,7 @@ function remove_bot() {
 #         return 1
 #     fi
 #     # Clone the new version of the bot
-#     if ! git clone https://github.com/mahdiMGF2/botmirzapanel.git "$BOT_PATH"; then
+#     if ! git clone https://github.com/mahdiMGF2/botwarppanel.git "$BOT_PATH"; then
 #         echo -e "\033[31mFailed to clone the repository. Exiting...\033[0m"
 #         return 1
 #     fi
@@ -2127,8 +2127,8 @@ function remove_bot() {
 # function remove_additional_bot() {
 #     clear
 #     echo -e "\033[36mAvailable Bots:\033[0m"
-#     # List directories in /var/www/html excluding mirzabotconfig
-#     BOT_DIRS=$(ls -d /var/www/html/*/ 2>/dev/null | grep -v "/var/www/html/mirzabotconfig" | xargs -n 1 basename)
+#     # List directories in /var/www/html excluding warpbotconfig
+#     BOT_DIRS=$(ls -d /var/www/html/*/ 2>/dev/null | grep -v "/var/www/html/warpbotconfig" | xargs -n 1 basename)
 #     if [ -z "$BOT_DIRS" ]; then
 #         echo -e "\033[31mNo additional bots found in /var/www/html.\033[0m"
 #         return 1
@@ -2159,7 +2159,7 @@ function remove_bot() {
 #         return 1
 #     fi
 #     # Get database credentials
-#     ROOT_CREDENTIALS_FILE="/root/confmirza/dbrootmirza.txt"
+#     ROOT_CREDENTIALS_FILE="/root/confwarp/dbrootwarp.txt"
 #     if [ -f "$ROOT_CREDENTIALS_FILE" ]; then
 #         ROOT_USER=$(grep '\$user =' "$ROOT_CREDENTIALS_FILE" | awk -F"'" '{print $2}')
 #         ROOT_PASS=$(grep '\$pass =' "$ROOT_CREDENTIALS_FILE" | awk -F"'" '{print $2}')
@@ -2218,8 +2218,8 @@ function remove_bot() {
 # function export_additional_bot_database() {
 #     clear
 #     echo -e "\033[36mAvailable Bots:\033[0m"
-#     # List all directories in /var/www/html excluding mirzabotconfig
-#     BOT_DIRS=$(ls -d /var/www/html/*/ 2>/dev/null | grep -v "/var/www/html/mirzabotconfig" | xargs -n 1 basename)
+#     # List all directories in /var/www/html excluding warpbotconfig
+#     BOT_DIRS=$(ls -d /var/www/html/*/ 2>/dev/null | grep -v "/var/www/html/warpbotconfig" | xargs -n 1 basename)
 #     # Check if there are no additional bots available
 #     if [ -z "$BOT_DIRS" ]; then
 #         echo -e "\033[31mNo additional bots found in /var/www/html.\033[0m"
@@ -2243,7 +2243,7 @@ function remove_bot() {
 #         return 1
 #     fi
 #     # Check for root credentials file
-#     ROOT_CREDENTIALS_FILE="/root/confmirza/dbrootmirza.txt"
+#     ROOT_CREDENTIALS_FILE="/root/confwarp/dbrootwarp.txt"
 #     if [ -f "$ROOT_CREDENTIALS_FILE" ]; then
 #         ROOT_USER=$(grep '\$user =' "$ROOT_CREDENTIALS_FILE" | awk -F"'" '{print $2}')
 #         ROOT_PASS=$(grep '\$pass =' "$ROOT_CREDENTIALS_FILE" | awk -F"'" '{print $2}')
@@ -2294,7 +2294,7 @@ function remove_bot() {
 #     clear
 #     echo -e "\033[36mStarting Import Database Process...\033[0m"
 #     # Check for root credentials file
-#     ROOT_CREDENTIALS_FILE="/root/confmirza/dbrootmirza.txt"
+#     ROOT_CREDENTIALS_FILE="/root/confwarp/dbrootwarp.txt"
 #     if [ -f "$ROOT_CREDENTIALS_FILE" ]; then
 #         ROOT_USER=$(grep '\$user =' "$ROOT_CREDENTIALS_FILE" | awk -F"'" '{print $2}')
 #         ROOT_PASS=$(grep '\$pass =' "$ROOT_CREDENTIALS_FILE" | awk -F"'" '{print $2}')
@@ -2337,7 +2337,7 @@ function remove_bot() {
 #     fi
 #     # List all available bots
 #     echo -e "\033[36mAvailable Bots:\033[0m"
-#     BOT_DIRS=$(ls -d /var/www/html/*/ 2>/dev/null | grep -v "/var/www/html/mirzabotconfig" | xargs -n 1 basename)
+#     BOT_DIRS=$(ls -d /var/www/html/*/ 2>/dev/null | grep -v "/var/www/html/warpbotconfig" | xargs -n 1 basename)
 #     if [ -z "$BOT_DIRS" ]; then
 #         echo -e "\033[31mNo additional bots found in /var/www/html.\033[0m"
 #         return 1
@@ -2386,7 +2386,7 @@ function remove_bot() {
 #     echo -e "\033[36mConfiguring Automated Backup for Additional Bot...\033[0m"
 #     # List all available bots in /var/www/html excluding the main configuration directory
 #     echo -e "\033[36mAvailable Bots:\033[0m"
-#     BOT_DIRS=$(ls -d /var/www/html/*/ 2>/dev/null | grep -v "/var/www/html/mirzabotconfig" | xargs -n 1 basename)
+#     BOT_DIRS=$(ls -d /var/www/html/*/ 2>/dev/null | grep -v "/var/www/html/warpbotconfig" | xargs -n 1 basename)
 #     if [ -z "$BOT_DIRS" ]; then
 #         echo -e "\033[31mNo additional bots found in /var/www/html.\033[0m"
 #         return 1
@@ -2466,7 +2466,7 @@ function migrate_to_pro() {
     echo -e "\033[1;33mStarting Migration from Free to Pro Version...\033[0m"
 
     # 1. Check Previous Installation Source
-    OLD_BOT_DIR="/var/www/html/mirzabotconfig"
+    OLD_BOT_DIR="/var/www/html/warpbotconfig"
     if [ ! -d "$OLD_BOT_DIR" ]; then
         echo -e "\033[31m[ERROR] Free version source code not found in $OLD_BOT_DIR.\033[0m"
         echo -e "\033[33mMake sure the free version is installed.\033[0m"
@@ -2497,10 +2497,10 @@ function migrate_to_pro() {
         exit 1
     fi
 
-    BACKUP_FILE="/root/mirzabot_backup.sql"
+    BACKUP_FILE="/root/warpbot_backup.sql"
     if [ ! -f "$BACKUP_FILE" ]; then
         echo -e "\033[31m[ERROR] Backup file not found at $BACKUP_FILE\033[0m"
-        echo -e "\033[33mPlease run the 'mirza' command (Free Version Script) and use option 4 to create a backup.\033[0m"
+        echo -e "\033[33mPlease run the 'warp' command (Free Version Script) and use option 4 to create a backup.\033[0m"
         exit 1
     else
         echo -e "\033[32mBackup file found.\033[0m"
@@ -2510,10 +2510,10 @@ function migrate_to_pro() {
     echo ""
     echo -e "\033[43;30m[WARNING] Additional Bots Notice\033[0m"
     echo -e "\033[33mThis migration process will reconfigure Apache for the Pro version.\033[0m"
-    echo -e "\033[33mOnly the main bot (mirzabotconfig) will be migrated.\033[0m"
+    echo -e "\033[33mOnly the main bot (warpbotconfig) will be migrated.\033[0m"
     echo -e "\033[33mExisting Additional Bots in /var/www/html/ might stop working.\033[0m"
     echo -e "\033[36mFound directories:\033[0m"
-    ls -d /var/www/html/*/ 2>/dev/null | grep -v "mirzabotconfig"
+    ls -d /var/www/html/*/ 2>/dev/null | grep -v "warpbotconfig"
     echo ""
     read -p "Do you understand and want to proceed? (y/n): " confirm_add
     if [[ "$confirm_add" != "y" && "$confirm_add" != "Y" ]]; then
@@ -2523,7 +2523,7 @@ function migrate_to_pro() {
 
     # 5. Database Credentials (Root)
     echo -e "\n\033[36mChecking Database Credentials...\033[0m"
-    ROOT_CRED_FILE="/root/confmirza/dbrootmirza.txt"
+    ROOT_CRED_FILE="/root/confwarp/dbrootwarp.txt"
     ROOT_PASS=""
     ROOT_USER="root"
 
@@ -2546,8 +2546,8 @@ function migrate_to_pro() {
     echo -e "\033[32mDatabase connection successful.\033[0m"
 
     # 6. Database Operations (Cleanup & Rename)
-    OLD_DB="mirzabot"
-    NEW_DB="mirzaprobot"
+    OLD_DB="warpbot"
+    NEW_DB="warpprobot"
 
     # Check if old DB exists
     if ! mysql -u "$ROOT_USER" -p"$ROOT_PASS" -e "USE $OLD_DB;" &>/dev/null; then
@@ -2580,7 +2580,7 @@ function migrate_to_pro() {
 
     # 7. Create New Database User & Delete Old User
     # Extract old user from config to delete it
-    OLD_CONFIG="/var/www/html/mirzabotconfig/config.php"
+    OLD_CONFIG="/var/www/html/warpbotconfig/config.php"
     OLD_DB_USER=$(grep '$usernamedb' "$OLD_CONFIG" | cut -d"'" -f2)
     
     if [ -n "$OLD_DB_USER" ]; then
@@ -2607,13 +2607,13 @@ function migrate_to_pro() {
     OLD_BOT_NAME=$(grep '$usernamebot' "$OLD_CONFIG" | cut -d"'" -f2)
     OLD_DOMAIN_FULL=$(grep '$domainhosts' "$OLD_CONFIG" | cut -d"'" -f2)
     
-    # Extract pure domain (remove /mirzabotconfig)
+    # Extract pure domain (remove /warpbotconfig)
     DOMAIN_NAME=$(echo "$OLD_DOMAIN_FULL" | cut -d'/' -f1)
 
     echo -e "\033[32mDomain detected: $DOMAIN_NAME\033[0m"
 
     # 9. Install New Source Code
-    NEW_BOT_DIR="/var/www/html/mirzaprobotconfig"
+    NEW_BOT_DIR="/var/www/html/warpprobotconfig"
     
     # Remove old directory
     rm -rf "$OLD_BOT_DIR"
@@ -2622,9 +2622,9 @@ function migrate_to_pro() {
     mkdir -p "$NEW_BOT_DIR"
 
     # Download Pro Source
-    echo -e "\033[33mDownloading Mirza Pro Source...\033[0m"
-    ZIP_URL="https://github.com/mahdiMGF2/mirza_pro/archive/refs/heads/main.zip"
-    TEMP_DIR="/tmp/mirza_pro_mig"
+    echo -e "\033[33mDownloading Warp Pro Source...\033[0m"
+    ZIP_URL="https://github.com/mahdiMGF2/warp_pro/archive/refs/heads/main.zip"
+    TEMP_DIR="/tmp/warp_pro_mig"
     mkdir -p "$TEMP_DIR"
     wget -q -O "$TEMP_DIR/bot.zip" "$ZIP_URL"
     unzip -q "$TEMP_DIR/bot.zip" -d "$TEMP_DIR"
@@ -2727,9 +2727,9 @@ EOF
     # Run Table Setup Script
     curl -k "https://${DOMAIN_NAME}/table.php" > /dev/null 2>&1
 
-    # 13. Update CLI Shortcut (mirza)
-    cp /root/install.sh /usr/local/bin/mirza
-    chmod +x /usr/local/bin/mirza
+    # 13. Update CLI Shortcut (warp)
+    cp /root/install.sh /usr/local/bin/warp
+    chmod +x /usr/local/bin/warp
 
     # Final Message
     clear
@@ -2740,7 +2740,7 @@ EOF
     echo -e "\033[36mNew User:\033[0m     $NEW_DB_USER"
     echo -e "\033[36mNew Pass:\033[0m     $NEW_DB_PASS"
     echo -e "\033[36mBot Domain:\033[0m   https://$DOMAIN_NAME"
-    echo -e "\033[33mUse command 'mirza' to manage the bot from now on.\033[0m"
+    echo -e "\033[33mUse command 'warp' to manage the bot from now on.\033[0m"
     echo ""
 }
 
@@ -2760,7 +2760,7 @@ process_arguments() {
             # If arguments are passed but not recognized (like -v), ignore versioning for Pro
             # since we only use the main branch.
             if [ -n "$1" ]; then
-                echo -e "\e[33mNote: Mirza Pro only uses the latest version from GitHub Main branch.\033[0m"
+                echo -e "\e[33mNote: Warp Pro only uses the latest version from GitHub Main branch.\033[0m"
             fi
             show_menu
             ;;

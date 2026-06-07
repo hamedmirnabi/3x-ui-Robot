@@ -1,20 +1,20 @@
-# 🤖 Bot Mirza Panel
+# 🤖 Bot Warp Panel
 
 
 A Powerful Bot for Selling VPN Services with Auto Configuration Build.
 
 <p align="center">
-    <a href="https://t.me/mirzapanel" target="_blank">
+    <a href="https://t.me/warppanel" target="_blank">
         <img src="https://img.shields.io/badge/Telegram-Group-blue?style=flat-square&logo=telegram" alt="Telegram Group"/>
     </a>
-    <a href="https://github.com/mahdiMGF2/mirzabot" target="_blank">
-        <img src="https://img.shields.io/github/stars/mahdiMGF2/mirzabot?style=social" alt="GitHub Stars"/>
+    <a href="https://github.com/mahdiMGF2/warpbot" target="_blank">
+        <img src="https://img.shields.io/github/stars/mahdiMGF2/warpbot?style=social" alt="GitHub Stars"/>
     </a>
-    <a href="https://img.shields.io/github/forks/mahdiMGF2/mirzabot?style=flat-square" target="_blank">
-        <img src="https://img.shields.io/github/forks/mahdiMGF2/botmirzapanel?style=flat-square" alt="GitHub Forks"/>
+    <a href="https://img.shields.io/github/forks/mahdiMGF2/warpbot?style=flat-square" target="_blank">
+        <img src="https://img.shields.io/github/forks/mahdiMGF2/botwarppanel?style=flat-square" alt="GitHub Forks"/>
     </a>
-    <a href="https://github.com/mahdiMGF2/botmirzapanel/issues" target="_blank">
-        <img src="https://img.shields.io/github/issues/mahdiMGF2/mirzabot?style=flat-square" alt="GitHub Issues"/>
+    <a href="https://github.com/mahdiMGF2/botwarppanel/issues" target="_blank">
+        <img src="https://img.shields.io/github/issues/mahdiMGF2/warpbot?style=flat-square" alt="GitHub Issues"/>
     </a>
 </p>
 
@@ -35,9 +35,9 @@ A Powerful Bot for Selling VPN Services with Auto Configuration Build.
 
 ## ✨ Overview
 
-**Mirza Bot** is a feature-rich Telegram bot designed for selling VPN services for platforms like **Marzban**,**3x-ui panels**,**alireza panels**,**pasarguard**,**ibsng**,.... This bot simplifies the process of VPN subscription sales, enabling seamless automation, configuration building, and user management.
+**Warp Bot** is a feature-rich Telegram bot designed for selling VPN services for platforms like **Marzban**,**3x-ui panels**,**alireza panels**,**pasarguard**,**ibsng**,.... This bot simplifies the process of VPN subscription sales, enabling seamless automation, configuration building, and user management.
 
-Mirza Panel comes in two versions:  
+Warp Panel comes in two versions:  
 1. **Free Version** 🆓: Offers basic functionalities to get started with VPN sales.  
 2. **Subscription Version** 💎: Provides advanced features for businesses looking for more customization, detailed analytics, and enhanced management options.  
 
@@ -84,7 +84,7 @@ Whether you’re offering trial accounts or managing large-scale VPN services, t
 In addition to the features of the Free Version.
 To read the details, please refer to the link below.
 
-📌 **Subscription Purchase Guide**: [View Guide](https://t.me/mirzaperimium/4)
+📌 **Subscription Purchase Guide**: [View Guide](https://t.me/warpperimium/4)
 
 ---
 
@@ -101,7 +101,7 @@ Ensure you have the following before installation:
 Run the following command in your server terminal:
 
 ```bash
-curl -o install.sh -L https://raw.githubusercontent.com/mahdiMGF2/mirzabot/main/install.sh && bash install.sh
+curl -o install.sh -L https://raw.githubusercontent.com/mahdiMGF2/warpbot/main/install.sh && bash install.sh
 ```
 
 When prompted, **select option 1** to complete the installation.
@@ -114,7 +114,7 @@ When prompted, **select option 1** to complete the installation.
 To update your bot to the latest version, use the following command:
 
 ```bash
-curl -o install.sh -L https://raw.githubusercontent.com/mahdiMGF2/botmirzapanel/main/install.sh && bash install.sh
+curl -o install.sh -L https://raw.githubusercontent.com/mahdiMGF2/botwarppanel/main/install.sh && bash install.sh
 ```
 When prompted, **select option update** to remove the bot.
 ---
@@ -124,7 +124,7 @@ When prompted, **select option update** to remove the bot.
 If you want to completely remove the bot from your server, run the following command:
 
 ```bash
-curl -o install.sh -L https://raw.githubusercontent.com/mahdiMGF2/botmirzapanel/main/install.sh && bash install.sh
+curl -o install.sh -L https://raw.githubusercontent.com/mahdiMGF2/botwarppanel/main/install.sh && bash install.sh
 ```
 
 When prompted, **select option 3** to remove the bot.
@@ -133,12 +133,12 @@ When prompted, **select option 3** to remove the bot.
 
 ## 💵 Financial Support
 
-If you find **Mirza Panel** helpful and would like to support its development, you can make a financial contribution via cryptocurrency.
+If you find **Warp Panel** helpful and would like to support its development, you can make a financial contribution via cryptocurrency.
 
-<a href = "https://nowpayments.io/donation/permiumbotmirza">👉 Support the Project on NowPayments</a>
+<a href = "https://nowpayments.io/donation/permiumbotwarp">👉 Support the Project on NowPayments</a>
 
 Your support ensures continued updates and improvements for this project. Thank you! 🙌
 
 ### Contributors
 
-![Contributors](https://contrib.rocks/image?repo=mahdiMGF2/mirzabot)
+![Contributors](https://contrib.rocks/image?repo=mahdiMGF2/warpbot)
